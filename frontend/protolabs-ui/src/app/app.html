@@ -1,0 +1,242 @@
+
+<header class="site-header">
+  <div class="brand">
+    <h2>Protolabs</h2>
+    <span>DIGITAL MANUFACTURING</span>
+  </div>
+
+  <nav>
+    <span>CNC MACHINING</span>
+    <span class="nav-active">INSTANT QUOTE</span>
+  </nav>
+</header>
+
+<main class="page-container">
+
+  <!-- Page introduction -->
+  <section class="intro">
+    <div class="eyebrow">● CNC MACHINING QUOTATION</div>
+    <h1>Get an instant quote</h1>
+    <p>Configure your part specifications and calculate your manufacturing price.</p>
+  </section>
+
+  <!-- Part specification form -->
+  <section class="quote-card">
+
+    <div class="card-heading">
+      <div>
+        <h2>Part specifications</h2>
+        <p>Enter your material and part dimensions below.</p>
+      </div>
+      <small>* Required fields</small>
+    </div>
+
+    <div class="form-content">
+
+      <label for="material">Material *</label>
+
+      <select id="material" [(ngModel)]="material">
+        <option value="aluminium-6061">Aluminium 6061</option>
+        <option value="stainless-304">Stainless Steel 304</option>
+        <option value="brass-c360">Brass C360</option>
+        <option value="pom">POM (Delrin)</option>
+      </select>
+
+      <!-- Dimensions -->
+      <div class="section-heading">
+        <h3>Part dimensions</h3>
+        <span>All measurements in millimetres (mm)</span>
+      </div>
+
+      <div class="dimensions-grid">
+
+        <div>
+          <label for="length">Length *</label>
+          <div class="input-unit">
+            <input
+              id="length"
+              type="number"
+              min="0.1"
+              [(ngModel)]="length">
+            <span>mm</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="width">Width *</label>
+          <div class="input-unit">
+            <input
+              id="width"
+              type="number"
+              min="0.1"
+              [(ngModel)]="width">
+            <span>mm</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="height">Height *</label>
+          <div class="input-unit">
+            <input
+              id="height"
+              type="number"
+              min="0.1"
+              [(ngModel)]="height">
+            <span>mm</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quantity -->
+      <div class="quantity-field">
+        <label for="quantity">Order quantity *</label>
+
+        <input
+          id="quantity"
+          type="number"
+          min="1"
+          [(ngModel)]="quantity">
+
+        <small>Enter the number of parts you need.</small>
+      </div>
+
+      <!-- Calculate button -->
+      <button
+        class="quote-button"
+        (click)="getQuote()"
+        [disabled]="loading">
+
+        <span *ngIf="!loading">Get Instant Quote</span>
+        <span *ngIf="loading">Calculating your quote...</span>
+
+      </button>
+
+      <!-- Error message -->
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <p class="form-note">
+        Pricing is calculated using your selected material, dimensions and quantity.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- Quotation results -->
+  <section class="results-section" *ngIf="results">
+
+    <h2>Your quotation</h2>
+
+    <div class="price-grid">
+
+      <article
+        class="price-card"
+        *ngFor="let item of results | keyvalue">
+
+        <!-- Delivery option -->
+        <h3>{{ item.key }}</h3>
+
+        <!-- Final price -->
+        <div class="price">
+          {{ item.value.total | currency:'USD':'symbol':'1.2-2' }}
+        </div>
+
+        <p>
+          Unit price:
+          {{ item.value.unit_price | currency:'USD':'symbol':'1.2-2' }}
+        </p>
+
+        <p>
+          Estimated delivery:
+          {{ item.value.delivery_days }} days
+        </p>
+
+        <!-- Detailed cost breakdown -->
+        <div class="breakdown">
+
+          <h4>Cost breakdown</h4>
+
+          <div class="breakdown-row">
+            <span>Part volume</span>
+            <span>{{ item.value.breakdown.volume_cm3 }} cm³</span>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Material cost / part</span>
+            <span>
+              {{ item.value.breakdown.material_cost_per_part | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Machining cost / part</span>
+            <span>
+              {{ item.value.breakdown.machining_cost_per_part | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Per part cost</span>
+            <span>
+              {{ item.value.breakdown.per_part_cost | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Parts cost</span>
+            <span>
+              {{ item.value.breakdown.parts_cost | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </div>
+
+          <div class="breakdown-row">
+            <span>
+              Discount ({{ item.value.breakdown.discount_percentage }}%)
+            </span>
+            <span>
+              -{{ item.value.breakdown.discount_amount | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Setup fee</span>
+            <span>
+              {{ item.value.breakdown.setup_fee | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </div>
+
+          <div class="breakdown-row">
+            <strong>Subtotal</strong>
+            <strong>
+              {{ item.value.breakdown.subtotal | currency:'USD':'symbol':'1.2-2' }}
+            </strong>
+          </div>
+
+          <div class="breakdown-row">
+            <span>Delivery multiplier</span>
+            <span>{{ item.value.breakdown.delivery_multiplier }}x</span>
+          </div>
+
+          <div class="breakdown-row final-total">
+            <strong>Final total</strong>
+            <strong>
+              {{ item.value.total | currency:'USD':'symbol':'1.2-2' }}
+            </strong>
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    Illustrative assignment application — not an official Protolabs service.
+  </footer>
+
+</main>

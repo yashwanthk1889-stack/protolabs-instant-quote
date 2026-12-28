@@ -1,0 +1,454 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #343741;
+  background: #f6f8fc;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.site-header {
+  min-height: 84px;
+  padding: 0 7%;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e5e9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: #419dca;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 22px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-active,
+.eyebrow {
+  color: #0078d2;
+}
+
+/* =================================
+   MAIN PAGE
+================================= */
+
+.page-container {
+  max-width: 1120px;
+  margin: 42px auto;
+  padding: 0 24px;
+}
+
+.intro {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.intro h1 {
+  margin: 16px 0;
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.intro p {
+  color: #69717b;
+  font-size: 14px;
+}
+
+/* =================================
+   QUOTE FORM CARD
+================================= */
+
+.quote-card {
+  background: #ffffff;
+  border: 1px solid #dfe3e8;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.card-heading {
+  padding: 24px 28px;
+  border-bottom: 1px solid #e6e8eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.card-heading p {
+  color: #69717b;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.card-heading small {
+  color: #777f88;
+  font-size: 11px;
+}
+
+.form-content {
+  padding: 28px;
+}
+
+/* =================================
+   FORM INPUTS
+================================= */
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+select,
+input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #c9cdd2;
+  border-radius: 6px;
+  padding: 0 14px;
+  background: #ffffff;
+  color: #343741;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+select:focus,
+input:focus {
+  outline: 2px solid #419dca;
+  border-color: #419dca;
+}
+
+/* =================================
+   DIMENSIONS
+================================= */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 28px 0 16px;
+}
+
+.section-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.section-heading span {
+  font-size: 11px;
+  color: #777f88;
+}
+
+.dimensions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.input-unit {
+  position: relative;
+}
+
+.input-unit input {
+  padding-right: 40px;
+}
+
+.input-unit span {
+  position: absolute;
+  right: 13px;
+  top: 14px;
+  color: #777f88;
+  font-size: 12px;
+}
+
+/* =================================
+   QUANTITY
+================================= */
+
+.quantity-field {
+  width: 32%;
+  margin-top: 24px;
+}
+
+.quantity-field small {
+  display: block;
+  margin-top: 8px;
+  color: #777f88;
+  font-size: 11px;
+}
+
+/* =================================
+   QUOTE BUTTON
+================================= */
+
+.quote-button {
+  width: 100%;
+  height: 48px;
+  margin-top: 26px;
+  border: none;
+  border-radius: 6px;
+  background: #0078d2;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.quote-button:hover {
+  background: #005ca3;
+}
+
+.quote-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.form-note {
+  text-align: center;
+  margin-top: 17px;
+  color: #777f88;
+  font-size: 11px;
+}
+
+.error-message {
+  color: #c62828;
+  font-size: 13px;
+}
+
+/* =================================
+   QUOTATION RESULTS
+================================= */
+
+.results-section {
+  margin-top: 40px;
+}
+
+.results-section > h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.price-card {
+  background: #ffffff;
+  padding: 24px;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+  min-width: 0;
+  height: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.price-card h3 {
+  font-size: 18px;
+  margin: 0 0 18px;
+  color: #343741;
+  text-transform: capitalize;
+}
+
+.price {
+  color: #0078d2;
+  font-size: 29px;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.price-card > p {
+  color: #69717b;
+  font-size: 13px;
+  margin: 9px 0;
+}
+
+/* =================================
+   COST BREAKDOWN
+================================= */
+
+.breakdown {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e5e9;
+}
+
+.breakdown h4 {
+  font-size: 16px;
+  color: #343741;
+  margin: 0 0 14px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f3;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.breakdown-row span:first-child {
+  color: #59616b;
+}
+
+.breakdown-row span:last-child,
+.breakdown-row strong:last-child {
+  text-align: right;
+  white-space: nowrap;
+  color: #343741;
+}
+
+.breakdown-row strong {
+  font-weight: 700;
+}
+
+.breakdown-row.final-total {
+  margin-top: 10px;
+  padding: 14px 12px;
+  background: #eaf5fc;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.breakdown-row.final-total strong {
+  color: #0078d2;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.page-footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #7b828b;
+  font-size: 11px;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+  .price-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .price-card {
+    height: auto;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 700px) {
+  .site-header {
+    padding: 16px 20px;
+    gap: 15px;
+  }
+
+  .site-header nav {
+    gap: 10px;
+    font-size: 9px;
+  }
+
+  .dimensions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quantity-field {
+    width: 100%;
+  }
+
+  .intro h1 {
+    font-size: 30px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+  .price-card {
+    padding: 18px;
+  }
+
+  .price {
+    font-size: 25px;
+  }
+
+  .breakdown-row {
+    font-size: 11px;
+  }
+
+  .card-heading {
+    padding: 20px;
+  }
+
+  .form-content {
+    padding: 20px;
+  }
+}
